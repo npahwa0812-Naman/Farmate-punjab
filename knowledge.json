@@ -1,0 +1,71 @@
+{
+  "Wheat": {
+    "punjabi": "ਕਣਕ",
+    "checks": [
+      "leaf color",
+      "aphids",
+      "leaf spots",
+      "soil moisture",
+      "growth stage",
+      "sowing date",
+      "CRI stage (about 20-25 days after sowing)",
+      "soil moisture before irrigation"
+    ],
+    "note": "Irrigation decisions depend on sowing date, crop stage, soil moisture, and rain. The first irrigation is commonly important around the crown-root-initiation (CRI) stage, roughly 20-25 days after sowing; later irrigations should be timed to crop stage and field moisture. Do not irrigate simply because the sun is hot."
+  },
+  "Rice": {
+    "punjabi": "ਝੋਨਾ",
+    "checks": [
+      "water level",
+      "drainage",
+      "weeds",
+      "leaf/stem damage",
+      "discoloration"
+    ],
+    "note": "Consider water management, field pattern, crop age, and recent weather."
+  },
+  "Maize": {
+    "punjabi": "ਮੱਕੀ",
+    "checks": [
+      "soil moisture",
+      "chewing damage",
+      "leaf spots",
+      "nutrient stress",
+      "uneven growth"
+    ],
+    "note": "Inspect whorl and leaf undersides and compare affected and healthy plants."
+  },
+  "Cotton": {
+    "punjabi": "ਨਰਮਾ",
+    "checks": [
+      "leaf undersides",
+      "growing tips",
+      "sucking pests",
+      "moisture",
+      "waterlogging"
+    ],
+    "note": "Inspect new growth and leaf undersides and note whether symptoms are scattered or widespread."
+  },
+  "Mustard": {
+    "punjabi": "ਸਰ੍ਹੋਂ",
+    "checks": [
+      "aphids on tender shoots and underside of leaves",
+      "leaf holes and feeding marks",
+      "white powdery growth or distinct spots",
+      "flowering and pod development",
+      "whether damage is scattered or widespread"
+    ],
+    "note": "For mustard, inspect tender shoots and leaf undersides for aphid colonies, and inspect both sides of leaves for chewing damage or distinct disease lesions. Similar-looking leaf damage can have different causes; confirm the pest or disease before selecting a treatment. Prefer field scouting and locally verified integrated pest management guidance."
+  },
+  "Potato": {
+    "punjabi": "ਆਲੂ",
+    "checks": [
+      "leaf spots and blight-like lesions",
+      "stem condition",
+      "wilting pattern",
+      "soil moisture and drainage",
+      "undersides of leaves for insects"
+    ],
+    "note": "For potato, distinguish leaf blight-like lesions, insect feeding, wilting and water stress by checking leaves, stems, field spread and recent weather. A single photo is not enough to confirm disease."
+  }
+}

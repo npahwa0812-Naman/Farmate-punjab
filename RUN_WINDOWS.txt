@@ -1,0 +1,11 @@
+FARM MATE PUNJAB V5.9 — WINDOWS QUICK START
+
+1. Start Ollama in one CMD window: ollama run gemma3:4b
+2. Open a SECOND CMD window in this project folder.
+3. Run: npm.cmd install
+4. Run: npm.cmd start
+5. Open: http://localhost:3000
+
+V5.9: Chat and photo diagnosis are configured to answer in both simple Roman Punjabi (English letters only; no Gurmukhi) and English.
+For photo diagnosis, choose the crop before analyzing. If unsure, select the visual crop-identification option.
+Keep both terminal windows open.

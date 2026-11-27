@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmMate Punjab</title>
+<style>
+:root{
+  --green:#246b45;--green2:#2f8054;--soft:#eaf5ed;--bg:#f4f8f4;--ink:#17221a;
+  --muted:#6c776f;--line:#d9e5dc;--card:#fff;--warn:#fff7df;--shadow:0 10px 28px rgba(29,65,43,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+main{max-width:1100px;margin:auto;padding:18px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#174c31,#2f8054);color:#fff;border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.hero:after{content:"🌾";position:absolute;right:24px;bottom:-15px;font-size:92px;opacity:.16;transform:rotate(-10deg)}
+.hero .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.hero h1{margin:5px 0 6px;font-size:34px}
+.hero p{margin:0;max-width:720px;color:#e5f1e9}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+nav button{min-height:46px;border:1px solid var(--line);background:#fff;border-radius:14px;color:var(--ink)}
+nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.small{font-size:12px;color:var(--muted)}
+.label{display:block;font-size:13px;color:var(--muted)}.label input,.label select,.label textarea{margin-top:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7cd;border-radius:12px;background:#fff;color:var(--ink)}
+button.primary{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:12px;padding:11px 15px}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 15px}
+button:focus,input:focus,select:focus,textarea:focus{outline:3px solid rgba(36,107,69,.18);outline-offset:1px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{background:var(--soft);border:1px solid #cfe3d4;color:#214d33;border-radius:999px;padding:9px 12px}
+.stat{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.stat strong{font-size:25px}
+.iconbox{width:44px;height:44px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.card h3{margin:8px 0 5px}.card p{margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.sectionhead h2{margin:0}
+.banner{background:var(--warn);border:1px solid #ead9a1;border-radius:14px;padding:12px}
+.chat{height:430px;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fbfdfb}
+.msg{max-width:88%;padding:11px 13px;border-radius:15px;margin:9px 0;white-space:pre-wrap;line-height:1.45}
+.bot{background:#eef2ee}.user{background:var(--soft);margin-left:auto}
+.chatform{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.drop{border:2px dashed #cbdace;border-radius:18px;padding:22px;text-align:center;background:#fbfdfb}
+.drop.drag{border-color:var(--green);background:var(--soft)}
+.drop input{display:none}
+.preview{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:15px;background:#f0f3f0;margin-top:12px}
+.report{white-space:pre-wrap;line-height:1.5;background:#f8faf8;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:120px}
+.forecast{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;overflow:auto}
+.day{min-width:120px;border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff}
+.weathericon{font-size:28px}
+.pill{display:inline-block;background:#edf2ed;border-radius:999px;padding:4px 8px;font-size:12px;margin:3px 3px 0 0}
+.history{max-height:240px;overflow:auto}
+.historyitem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.historyitem:last-child{border-bottom:0}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+@media(max-width:820px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){main{padding:10px}.hero{padding:22px}.hero h1{font-size:27px}nav{grid-template-columns:repeat(3,1fr)}.g2,.g3,.g4{grid-template-columns:1fr}.chatform{grid-template-columns:1fr}.forecast{grid-template-columns:repeat(7,120px)}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="eyebrow">Punjab farmer assistant</div>
+  <h1>🌾 FarmMate Punjab</h1>
+  <p>Ask questions, check the weather, scan crop photos, and keep your field information in one place.</p>
+</section>
+
+<nav aria-label="Main navigation">
+  <button class="active" data-t="home">🏠 Home</button>
+  <button data-t="diag">📷 Diagnose</button>
+  <button data-t="weather">🌦️ Weather</button>
+  <button data-t="chat">💬 AI Chat</button>
+  <button data-t="field">🌱 My Field</button>
+</nav>
+
+<section id="home">
+  <div class="grid g4">
+    <div class="card stat"><div><div class="small">My crop</div><strong id="homeCrop">Wheat</strong></div><div class="iconbox">🌾</div></div>
+    <div class="card stat"><div><div class="small">District</div><strong id="homeDistrict">—</strong></div><div class="iconbox">📍</div></div>
+    <div class="card stat"><div><div class="small">Field area</div><strong id="homeArea">—</strong></div><div class="iconbox">📐</div></div>
+    <div class="card stat"><div><div class="small">Saved checks</div><strong id="historyCount">0</strong></div><div class="iconbox">📋</div></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <div class="sectionhead"><h2>What do you want to do?</h2></div>
+      <div class="quick">
+        <button data-go="chat">💬 Ask FarmMate</button>
+        <button data-go="diag">📷 Check a crop photo</button>
+        <button data-go="weather">🌦️ See forecast</button>
+        <button data-go="field">🌱 Update my field</button>
+      </div>
+      <div class="banner" style="margin-top:14px">Tip: Give FarmMate the crop, stage, recent weather/irrigation, and what changed in the field. Better context = more useful answers.</div>
+    </div>
+    <div class="panel">
+      <div class="sectionhead"><h2>Recent activity</h2><button id="clearHistory" class="ghost">Clear</button></div>
+      <div id="activity" class="history"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="sectionhead"><h2>Quick questions</h2><span class="small">Tap one to start a chat</span></div>
+    <div class="quick">
+      <button class="prompt">My leaves are turning yellow. What should I check?</button>
+      <button class="prompt">How should I plan irrigation this week?</button>
+      <button class="prompt">What should I inspect before using a pesticide?</button>
+      <button class="prompt">Help me make a checklist for my crop.</button>
+    </div>
+  </div>
+</section>
+
+<section id="diag" class="hidden">
+  <div class="panel">
+    <div class="sectionhead"><h2>📷 Crop photo check</h2><span class="small">AI assessment • not a final diagnosis</span></div>
+    <div class="grid g2">
+      <div>
+        <label class="label">Crop (required)
+          <select id="dcrop" required>
+            <option value="" selected disabled>Choose the crop in your photo</option>
+            <option value="Wheat">Wheat (ਕਣਕ)</option>
+            <option value="Rice">Rice (ਝੋਨਾ)</option>
+            <option value="Mustard">Mustard (ਸਰ੍ਹੋਂ)</option>
+            <option value="Potato">Potato (ਆਲੂ)</option>
+            <option value="Maize">Maize (ਮੱਕੀ)</option>
+            <option value="Cotton">Cotton (ਨਰਮਾ)</option>
+            <option value="Vegetables">Vegetables (ਸਬਜ਼ੀਆਂ)</option>
+            <option value="Other">Other crop</option>
+            <option value="AUTO">I am not sure — identify the crop</option>
+          </select>
+        </label>
+        <label class="label" style="margin-top:10px">Stage
+          <select id="dstage"><option>Seedling</option><option selected>Vegetative</option><option>Flowering</option><option>Grain / boll filling</option><option>Near harvest</option></select>
+        </label>
+        <label class="label" style="margin-top:10px">What do you notice?
+          <textarea id="dsym" rows="5" placeholder="Describe the pattern, which leaves are affected, recent irrigation/rain, insects, or anything else you noticed."></textarea>
+        </label>
+        <div class="drop" id="drop">
+          <label for="dphoto"><b>Drop a photo here</b><br><span class="small">or tap to choose an image</span></label>
+          <input id="dphoto" type="file" accept="image/*">
+        </div>
+        <button id="dbtn" class="primary" style="margin-top:10px;width:100%">Analyze photo</button>
+      </div>
+      <div>
+        <img id="dpreview" class="preview hidden" alt="Selected crop photo">
+        <div id="dreport" class="report" style="margin-top:12px">Your AI field report will appear here.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="weather" class="hidden">
+  <div class="panel">
+    <div class="sectionhead"><h2>🌦️ Farm weather</h2><span class="small">7-day forecast</span></div>
+    <div class="grid g3">
+      <label class="label">Latitude<input id="lat" value="30.9010"></label>
+      <label class="label">Longitude<input id="lon" value="75.8573"></label>
+      <button id="wbtn" class="primary">Get forecast</button>
+    </div>
+    <div id="wout" style="margin-top:14px"><div class="empty">Enter your farm coordinates and load the forecast.</div></div>
+  </div>
+</section>
+
+<section id="chat" class="hidden">
+  <div class="panel">
+    <div class="sectionhead"><h2>💬 FarmMate AI</h2><span class="small">Ask naturally — no fixed questions</span></div>
+    <div class="grid g3">
+      <label class="label">Response languages
+        <select id="lang" disabled><option>Roman Punjabi + Gurmukhi Punjabi + English (always)</option></select>
+      </label>
+      <label class="label">Crop<input id="ccrop" value="Wheat" list="cropList"></label>
+      <label class="label">Stage<input id="cstage" placeholder="e.g. Vegetative"></label>
+    </div>
+    <div id="chatbox" class="chat" style="margin-top:12px" aria-live="polite">
+      <div class="msg bot">Sat Sri Akal! 🌾 Apne khet baare dasso — fasal, sinchai, keede, bimari, mausam ya kheti di planning baare puchho.
+
+English: Tell me what is happening in your field. Ask about crops, irrigation, pests, diseases, weather, or farm planning.</div>
+    </div>
+    <div class="quick" style="margin-top:10px">
+      <button class="chatPrompt">What should I inspect first?</button>
+      <button class="chatPrompt">Make me a field checklist.</button>
+      <button class="chatPrompt">What details should I send you with a crop photo?</button>
+    </div>
+    <form id="cf" class="chatform">
+      <input id="cq" placeholder="Type your farming question…" autocomplete="off">
+      <button class="primary">Ask AI</button>
+    </form>
+  </div>
+</section>
+
+<section id="field" class="hidden">
+  <div class="panel">
+    <div class="sectionhead"><h2>🌱 My field</h2><span class="small">Saved only on this device</span></div>
+    <div class="grid g2">
+      <label class="label">District
+        <select id="fd"><option value="">Select district</option><option>Ludhiana</option><option>Amritsar</option><option>Bathinda</option><option>Patiala</option><option>Moga</option><option>Firozpur</option><option>Sangrur</option><option>Other</option></select>
+      </label>
+      <label class="label">Main crop<input id="fc" value="Wheat" list="cropList"></label>
+      <label class="label">Area (acres)<input id="fa" type="number" min="0" step="0.1"></label>
+      <label class="label">Sowing date<input id="fs" type="date"></label>
+      <label class="label">Soil / field notes<textarea id="fn" rows="4" placeholder="Optional: soil type, irrigation source, recurring issue, etc."></textarea></label>
+      <div class="card">
+        <h3 style="margin-top:0">Field profile</h3>
+        <p class="muted">FarmMate uses these details to make chat and photo checks more relevant.</p>
+        <div id="fieldPreview" class="small">No field profile saved yet.</div>
+      </div>
+    </div>
+    <div class="quick" style="margin-top:12px">
+      <button id="fsave" class="primary">Save field</button>
+      <button id="fclear" class="ghost">Clear field</button>
+    </div>
+    <p id="fmsg" class="muted"></p>
+  </div>
+</section>
+
+<datalist id="cropList">
+  <option>Wheat</option><option>Rice</option><option>Maize</option><option>Cotton</option><option>Potato</option><option>Mustard</option><option>Vegetables</option><option>Other</option>
+</datalist>
+
+<p class="muted">AI photo assessments are preliminary. Confirm uncertain cases with qualified local agricultural guidance before making pesticide or fertilizer changes.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const state = { imageData:"", history:[], chatHistory:[] };
+
+function show(id){
+  document.querySelectorAll("main>section:not(.hero)").forEach(s=>s.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.t===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+
+function loadField(){
+  try{return JSON.parse(localStorage.getItem("farmmateField")||"null")}catch{return null}
+}
+function saveActivity(type,text){
+  const item={type,text,at:new Date().toLocaleString()};
+  state.history.unshift(item);
+  state.history=state.history.slice(0,12);
+  localStorage.setItem("farmmateActivity",JSON.stringify(state.history));
+  renderActivity();
+}
+function renderActivity(){
+  const box=$("activity");
+  if(!state.history.length){box.innerHTML='<div class="empty">No activity yet.</div>';}
+  else box.innerHTML=state.history.map(x=>`<div class="historyitem"><span>${escapeHtml(x.type)}<br><b>${escapeHtml(x.text.slice(0,90))}</b></span><span class="small">${escapeHtml(x.at)}</span></div>`).join("");
+  $("historyCount").textContent=state.history.length;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+function getField(){
+  return loadField() || {district:"",crop:$("fc")?.value||"Wheat",area:"",sowing:"",notes:""};
+}
+function renderField(){
+  const f=loadField();
+  if(!f){$("homeDistrict").textContent="—";$("homeCrop").textContent="Wheat";$("homeArea").textContent="—";$("fieldPreview").textContent="No field profile saved yet.";return}
+  $("fd").value=f.district||"";
+  $("fc").value=f.crop||"Wheat";
+  $("fa").value=f.area||"";
+  $("fs").value=f.sowing||"";
+  $("fn").value=f.notes||"";
+  $("homeDistrict").textContent=f.district||"—";
+  $("homeCrop").textContent=f.crop||"—";
+  $("homeArea").textContent=f.area?`${f.area} ac`:"—";
+  $("fieldPreview").textContent=[f.district,f.crop,f.area?`${f.area} acres`:"",f.sowing?`Sown ${f.sowing}`:"",f.notes].filter(Boolean).join(" • ");
+}
+
+try{state.history=JSON.parse(localStorage.getItem("farmmateActivity")||"[]")}catch{state.history=[]}
+renderActivity();renderField();
+
+$("clearHistory").addEventListener("click",()=>{state.history=[];localStorage.removeItem("farmmateActivity");renderActivity()});
+
+document.querySelectorAll(".prompt").forEach(b=>b.addEventListener("click",()=>{show("chat");$("cq").value=b.textContent}));
+document.querySelectorAll(".chatPrompt").forEach(b=>b.addEventListener("click",()=>{$("cq").value=b.textContent;$("cq").focus()}));
+
+const drop=$("drop"), photo=$("dphoto"), preview=$("dpreview");
+function readPhoto(file){
+  if(!file || !file.type.startsWith("image/")) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxSide=640;
+      const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      const ctx=canvas.getContext("2d");
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      // Compress large phone photos before sending them to the local vision model.
+      state.imageData=canvas.toDataURL("image/jpeg",0.65);
+      preview.src=state.imageData;
+      preview.classList.remove("hidden");
+      const approxKB=Math.round((state.imageData.length * 3 / 4) / 1024);
+      $("dreport").textContent=`Photo ready (${canvas.width} × ${canvas.height}, about ${approxKB} KB). Choose the crop and stage, then select Analyze photo.`;
+    };
+    img.onerror=()=>{$("dreport").textContent="Could not read this image. Please choose another photo.";};
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+photo.addEventListener("change",()=>readPhoto(photo.files[0]));
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag")}));
+drop.addEventListener("drop",e=>readPhoto(e.dataTransfer.files[0]));
+
+$("dbtn").addEventListener("click",async()=>{
+  if(!state.imageData){$("dreport").textContent="Please choose a crop photo first.";return}
+  if(!$("dcrop").value){$("dreport").textContent="Please select the crop, or choose ‘I am not sure’ for visual crop identification.";$("dcrop").focus();return}
+  const btn=$("dbtn");
+  btn.disabled=true;
+  btn.textContent="Analyzing photo…";
+  $("dreport").textContent="Sending compressed photo to the local AI… The first words may take longer while the vision model analyses the image.";
+  try{
+    const r=await fetch("/api/diagnose",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        imageDataUrl:state.imageData,crop:$("dcrop").value,stage:$("dstage").value,
+        symptom:$("dsym").value,language:"Roman Punjabi + Gurmukhi Punjabi + English"
+      })});
+    if(!r.ok){const x=await r.json().catch(()=>({}));throw Error(x.detail||x.error||"Request failed");}
+    if(!r.body)throw Error("This browser does not support streamed responses.");
+    const reader=r.body.getReader();const decoder=new TextDecoder();let buffer="";let report="";
+    $("dreport").textContent="AI is examining the image…";
+    while(true){
+      const {value,done}=await reader.read();if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const events=buffer.split("\n\n");buffer=events.pop()||"";
+      for(const event of events){
+        const line=event.split("\n").find(x=>x.startsWith("data: "));if(!line)continue;
+        const payload=JSON.parse(line.slice(6));
+        if(payload.error)throw Error(payload.error);
+        if(payload.token){report+=payload.token;$("dreport").textContent=report.replace(/\*\*/g, "");}
+      }
+    }
+    if(!report)throw Error("The AI returned an empty report. Please try again.");
+    saveActivity("Photo check",$("dsym").value||`${$("dcrop").value} photo`);
+  }catch(e){$("dreport").textContent=`Something went wrong: ${e.message}`}
+  finally{btn.disabled=false;btn.textContent="Analyze photo";}
+});
+
+function weatherIcon(code){
+  if(code===0)return "☀️"; if(code<=3)return "⛅"; if(code<=48)return "🌫️";
+  if(code<=67)return "🌧️"; if(code<=77)return "❄️"; if(code<=82)return "🌦️"; return "⛈️";
+}
+$("wbtn").addEventListener("click",async()=>{
+  $("wout").innerHTML='<div class="empty">Loading forecast…</div>';
+  try{
+    const lat=Number($("lat").value),lon=Number($("lon").value);
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)) throw Error("Please enter valid coordinates.");
+    const r=await fetch(`/api/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
+    const d=await r.json(); if(!r.ok) throw Error(d.error);
+    $("wout").innerHTML=`<div class="forecast">${d.daily.time.map((day,i)=>`
+      <div class="day">
+        <b>${new Date(day+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"})}</b>
+        <div class="weathericon">${weatherIcon(d.daily.weather_code[i])}</div>
+        <b>${Math.round(d.daily.temperature_2m_max[i])}°</b> / ${Math.round(d.daily.temperature_2m_min[i])}°
+        <div><span class="pill">Rain ${d.daily.precipitation_probability_max[i]}%</span></div>
+        <div class="small">${d.daily.precipitation_sum[i]} mm rain</div>
+        <div class="small">${Math.round(d.daily.wind_speed_10m_max[i])} km/h wind</div>
+      </div>`).join("")}</div>`;
+    saveActivity("Weather","7-day forecast checked");
+  }catch(e){$("wout").innerHTML=`<div class="banner">${escapeHtml(e.message)}</div>`}
+});
+
+function addMsg(text,role){
+  const div=document.createElement("div");div.className=`msg ${role}`;div.textContent=text;$("chatbox").appendChild(div);
+  $("chatbox").scrollTop=$("chatbox").scrollHeight;return div;
+}
+$("cf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const q=$("cq").value.trim();if(!q)return;
+  addMsg(q,"user");$("cq").value="";
+  const pending=addMsg("Thinking…","bot");
+  const f=getField();
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:q,language:"Roman Punjabi + Gurmukhi Punjabi + English",crop:$("ccrop").value,stage:$("cstage").value,
+        district:f.district,field:f,history:state.chatHistory
+      })});
+    if(!r.ok){const x=await r.json().catch(()=>({}));throw Error(x.detail||x.error||"AI request failed");}
+    if(!r.body)throw Error("Your browser does not support streamed responses.");
+    pending.textContent="";
+    const reader=r.body.getReader();const decoder=new TextDecoder();let buffer="";let answer="";
+    while(true){
+      const {value,done}=await reader.read();if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const events=buffer.split("\n\n");buffer=events.pop()||"";
+      for(const event of events){
+        const line=event.split("\n").find(x=>x.startsWith("data: "));if(!line)continue;
+        const payload=JSON.parse(line.slice(6));
+        if(payload.error)throw Error(payload.error);
+        if(payload.token){answer+=payload.token;pending.textContent=answer;$("chatbox").scrollTop=$("chatbox").scrollHeight;}
+      }
+    }
+    if(!answer)throw Error("The AI returned an empty response. Please try again.");
+    state.chatHistory.push({role:"user",content:q},{role:"assistant",content:answer});
+    state.chatHistory=state.chatHistory.slice(-4);
+    saveActivity("AI chat",q);
+  }catch(e){pending.textContent=`Something went wrong: ${e.message}`}
+});
+
+$("fsave").addEventListener("click",()=>{
+  const f={district:$("fd").value,crop:$("fc").value.trim()||"Wheat",area:$("fa").value,sowing:$("fs").value,notes:$("fn").value.trim()};
+  localStorage.setItem("farmmateField",JSON.stringify(f));renderField();$("fmsg").textContent="Field profile saved on this device.";
+});
+$("fclear").addEventListener("click",()=>{localStorage.removeItem("farmmateField");renderField();$("fmsg").textContent="Field profile cleared."});
+</script>
+</body>
+</html>
